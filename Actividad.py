@@ -21,9 +21,9 @@ class Candidata:
         return self.__institucion
     def get_municipio(self):
         return self.__municipio
-    def recibir_calificacion(self, objeto_calificacion, promedio):
-        self.puntajes  = objeto_calificacion
-        self.promedio = promedio
+    def recibir_calificacion(self, objeto_calificacion, prom):
+        self.puntajes  = objeto_calificacion #Se envia al diccionario
+        self.promedio = self.promedio + prom #Se guarda el promedio y se va sumando según reciba calificaciones
     def retorno_calificacion(self):
         return self.puntajes #regresa el diccionario para que se imprima en la parte grafica
 
@@ -48,11 +48,11 @@ class Jurado:
         return f"Codigo: {self.get_codigo()} | Nombre: {self.get_nombre()} | Código: {self.get_codigo()}"
 
 class Calificacion(Jurado):
-    def __init__(self, codigo, nombre, especialidad):
+    def __init__(self, codigo, nombre, especialidad, cultura, proyeccion, entrevista):
         super().__init__(codigo, nombre, especialidad)
-        self.__cultura_general = 0
-        self.__proyeccion = 0
-        self.__entrevista = 0
+        self.__cultura_general = cultura
+        self.__proyeccion = proyeccion
+        self.__entrevista = entrevista
 
     def get_puntos_c(self):
         return self.__cultura_general
@@ -93,7 +93,13 @@ class Concurso:
         self.diccionario_jueces[id_juez] = juez_tmp #se añade el juez que acaban de ingresar
         print('Juez creado con exito')
 
-    def gestion(self, id_candidata, id_juez, puntos_cultura, puntos_proyeccion, puntos_entrevista):
+    def calificar(self, id_candidata, id_juez, puntos_cultura, puntos_proyeccion, puntos_entrevista):
+        calificacion_tmp = Calificacion(id_juez, self.diccionario_jueces[id_juez].get_nombre(), self.diccionario_jueces[id_juez].get_especialidad(), puntos_cultura, puntos_proyeccion, puntos_entrevista)
+        #Este objeto creado de tipo calificacion se enviara al diccionario de puntajes de candidatas y se debe modificar
+        self.diccionario_candidatas[id_candidata].recibir_calificacion(calificacion_tmp, calificacion_tmp.get_promedio())
+
+    def ranking(self):
         pass
+
 
 

@@ -1,3 +1,6 @@
+from cloudinit.handlers.jinja_template import JUndefinedError
+
+
 class Candidata:
     def __init__(self, codigo, nombre, edad, institucion, municipio):
         self.__codigo = codigo
@@ -62,5 +65,35 @@ class Calificacion(Jurado):
     #calcula el promedio y lo retorna
     def __str__(self):
         return f"Cultura General: {self.get_puntos_c()} | Proyección: {self.get_proyeccion()} | Entrevista: {self.get_entrevista()}"
+
+class Concurso:
+
+    def __init__(self):
+        self.diccionario_candidatas = {}
+        self.diccionario_jueces = {}
+
+
+    def existe_candidata(self, id_candidata):
+        if id_candidata in self.diccionario_candidatas:
+            return True
+        else:
+            return False
+    def existe_juez(self, id_juez):
+        if id_juez in self.diccionario_jueces:
+            return True
+        else:
+            return False
+    def inscribir_candidata(self,id_candidata , nombre, edad, institucion, municipio ):
+        candidata_tmp = Candidata(id_candidata, nombre, edad, institucion, municipio) #creada la candidata se guarda
+        self.diccionario_candidatas[id_candidata] = candidata_tmp #Se añade al archivo
+        print('Candidata inscrita con exito')
+
+    def ingresar_juez(self, id_juez, nombre, especialidad):
+        juez_tmp = Jurado(id_juez, nombre, especialidad)
+        self.diccionario_jueces[id_juez] = juez_tmp #se añade el juez que acaban de ingresar
+        print('Juez creado con exito')
+
+    def gestion(self, id_candidata, id_juez, puntos_cultura, puntos_proyeccion, puntos_entrevista):
+        pass
 
 
